@@ -144,8 +144,6 @@ home/.config/cava/themes/matugen
 home/.config/pacseek/colors.json
 home/.config/chrome/matugen-theme.user.css
 home/.config/brave/matugen-theme.user.css
-home/.config/obsidian/matugen.css
-home/.config/obsidian/snippets/matugen.css
 home/.config/pavucontrol/pavucontrol.css
 home/.config/obs-studio/themes/matugen.obt
 home/.config/qBittorrent/themes/matugen/
@@ -175,6 +173,13 @@ home/.config/VSCodium/**/Cached*/
 home/.config/VSCodium/**/blob_storage/
 home/.config/VSCodium/**/Session Storage/
 home/.config/VSCodium/**/Local Storage/
+
+# Obsidian Electron user data — not rice config.
+# Chromium cache/partitions/cookies/logs, window-state JSON, vault registry
+# (machine-local paths), and generated matugen.css. Vault settings live in
+# each vault's .obsidian/; theme seed is lib/defaults/.../obsidian/matugen.css.
+# git-eod `git add .` will not pick this up once ignored.
+home/.config/obsidian/
 
 # Runtime / machine state
 home/.config/dconf/
