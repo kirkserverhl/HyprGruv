@@ -133,6 +133,25 @@ timer() {
     done
 }
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+reoffer_clipboard() {
+    local helper="$SCRIPT_DIR/clipboard-image.sh"
+    local runtime="${XDG_RUNTIME_DIR:-/tmp}/hyprgruv-clipboard.png"
+    local src=""
+    if [[ -n "${screenshot_folder:-}" && -f "$screenshot_folder/$NAME" ]]; then
+        src="$screenshot_folder/$NAME"
+    elif [[ -f "$HOME/$NAME" ]]; then
+        src="$HOME/$NAME"
+    elif wl-paste --type image/png >"$runtime" 2>/dev/null && [[ -s "$runtime" ]]; then
+        src="$runtime"
+    else
+        return 0
+    fi
+    [[ -x "$helper" ]] || return 0
+    "$helper" "$src" || true
+}
+
 # Main screenshot function
 takescreenshot() {
     sleep 1
@@ -155,6 +174,9 @@ takescreenshot() {
     esac
 
     eval "$cmd"
+
+    # hyprshot's wl-copy is image/png only; Electron (Obsidian) needs a file URI too.
+    reoffer_clipboard
 
     # Move to desired folder if saved
     if [[ "$option_chosen" != "copy" && -f "$HOME/$NAME" ]]; then

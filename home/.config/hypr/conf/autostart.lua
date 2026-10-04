@@ -74,7 +74,9 @@ hl.on("hyprland.start", function()
 
 	-- Clipboard history: text and screenshots live in separate cliphist DBs
 	-- so screenshot spam never evicts copied text.
-	hl.exec_cmd('wl-paste --type text --watch cliphist -db-path "$HOME/.cache/cliphist/text.db" store')
+	-- text/plain only: screenshot helper also offers text/uri-list, and
+	-- --type text would store those file:// URIs in the text history.
+	hl.exec_cmd('wl-paste --type text/plain --watch cliphist -db-path "$HOME/.cache/cliphist/text.db" store')
 	hl.exec_cmd('wl-paste --type image --watch cliphist -db-path "$HOME/.cache/cliphist/db" store')
 
 	-- Restart wallpaper daemons, then restore canonical default_wp.png on login.

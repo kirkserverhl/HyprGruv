@@ -177,6 +177,12 @@ delete)
 *)
     sel="$(pick_item || true)"
     [[ -z "${sel:-}" ]] && exit 0
-    printf '%s\n' "$sel" | clip decode | wl-copy
+    if [[ "$mode" == "images" ]]; then
+        tmp="${XDG_RUNTIME_DIR:-/tmp}/hyprgruv-clipboard.png"
+        printf '%s\n' "$sel" | clip decode >"$tmp"
+        "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/clipboard-image.sh" "$tmp"
+    else
+        printf '%s\n' "$sel" | clip decode | wl-copy
+    fi
     ;;
 esac
