@@ -31,9 +31,9 @@ This setup was migrated on 2026-05-29. Lua is now the one true config.
 
 ## GTA stream stage
 
-Super+S toggles `special:scratchpad` on the right LG (the workstation monitor) only. It does not open on the 55-inch. The stage can be empty. That empty field is the background. Super+Shift+S moves the focused window onto it. Usually that window is the floating Obsidian note. Soundboard, the overlay, and Spotify stay on workspace 6 underneath unless you move them up.
+Super+S toggles `special:scratchpad` on the monitor that has focus. Super+Shift+S moves the focused window onto it. The pad is not pinned to one screen, and the desk does not put the note there.
 
-Super+Alt+S runs `studio-desk.sh`. It checks OBS, Spotify, the soundboard, the overlay, and the note, starts any that are down, then puts OBS on workspace 1 (left LG) and the utilities on workspace 6 (right LG). If the note is open, it moves that one window onto the stage.
+Super+Alt+S runs `studio-desk.sh`. It puts OBS on workspace 1 (center horizontal) and the desk, the workstation note, and Spotify on workspace 3 (vertical). Those desk windows tile. Super+Alt+G toggles the flush no-gap layout.
 
 Waybar is not hidden for you. The 55-inch (LG TV, HDMI) is not turned off for you. Both are reminders. Driving the TV while a stream is up is an extra framebuffer on this APU.
 
@@ -43,4 +43,4 @@ Waybar is not hidden for you. The 55-inch (LG TV, HDMI) is not turned off for yo
 
 Exit 1 means there is a reminder (TV still scanning out, or Waybar still on the workstation panel). Exit 0 means the checklist is clear. An empty scratchpad is fine. The show itself, including the vault and the soundboard, is the separate project `~/Documents/HorrorShowGTA`. Desk notes are `stream-desk.md` in that repo. The checklist script there is `scripts/stream-check.sh`.
 
-Rules: `conf/windowrules.lua` (`gta-scratchpad-note`, soundboard on workspace 6). Workspace: `conf/workspaces.lua`. Toggle: `conf/keybinds.lua` Super+S.
+Rules: `conf/windowrules.lua` (desk on workspace 3, OBS on workspace 1). Workspace: `conf/workspaces.lua`. Toggle: `conf/keybinds.lua` Super+S.

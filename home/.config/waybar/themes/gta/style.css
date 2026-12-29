@@ -1,29 +1,18 @@
-/* gta — tester layout, Pricedown.
-   Colors come from the theme switcher (the import below). The stream
-   gateway applies Catppuccin Frappé through that switcher and puts the
-   previous theme back on the way out. This file keeps the font, the
-   22px size, and the gta module layout.
-   Pricedown has no icon glyphs; those fall through to the Nerd Font.
-   Size is set here, not in bar-size.css, so the other themes stay at 17px. */
+/* gta — tester layout.
+   This layout's colors are Catppuccin Frappé (palette-frappe.css),
+   the same pastel as the overlay control. The switcher sheet loads
+   first and this file wins, so Gruvbox on the desktop does not
+   recolor the bar. The face is not here. studio-theme.sh copies
+   outfit.css onto outfit-live.css while the studio is on, and
+   outfit-off.css on the way out. Off falls through to shared/base.css.
+   The revert list is ~/.local/state/hyprgruv/studio-fill/outfit-docket.txt. */
 
 @import "palette.css";
 @import "../../shared/base.css";
-
-/* gta-only names. The switcher file is loaded second, so these follow it. */
-@define-color media @base0C;
-@define-color ink @base00;
+@import "palette-frappe.css";
+@import "outfit-live.css";
 
 * {
-  font-family:
-    "Pricedown", "Oswald", "Agave Nerd Font Propo", "JetBrainsMono Nerd Font Propo",
-    sans-serif;
-  /* Pricedown Black is a short, wide cut. 17px leaves the digits about 12px
-     of ink. 22px keeps the 1 and 2 readable in the 32px bar without filling it.
-     Tracking opens the gaps so those blocks do not sit on each other.
-     Weight stays normal: this file is already Black, and 500/600 faux-bolds it. */
-  font-size: 22px;
-  font-weight: normal;
-  letter-spacing: 0.08em;
   color: @on_surface;
 }
 

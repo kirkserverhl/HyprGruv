@@ -24,9 +24,7 @@ if swipe then
 	})
 end
 
--- 3-finger vertical → scratchpad work environment (laptop trackpad)
---   swipe up   → show special:scratchpad (empty stage is fine)
---   swipe down → hide scratchpad
+-- 3-finger vertical → scratchpad on the monitor that has focus.
 if is_laptop or swipe then
 	hl.gesture({
 		fingers = 3,

@@ -3,9 +3,12 @@
 #
 # Turns the flush layout on, applies Catppuccin Frappé through the theme
 # switcher, sets a wallpaper on each desk monitor, checks the headphone mix,
-# then places the stream apps. A second click stays in the flush layout.
-# Pricedown and Oswald stay. Super+Alt+G and Akai Bank B pad 4 restore the
-# previous theme, gaps, and wallpapers.
+# then places OBS on the center monitor and splits the far-left vertical
+# between the workstation note and the desk. A second click stays in the
+# flush layout.
+# The bar uses the gta layout and the static outfit sheet while this session
+# is on. Super+Alt+G and Akai Bank B pad 4 restore the previous theme, the
+# alchemy bar, the gaps, and the wallpapers.
 set -uo pipefail
 
 if [[ "${GTA_STUDIO_DETACHED:-}" != 1 ]]; then

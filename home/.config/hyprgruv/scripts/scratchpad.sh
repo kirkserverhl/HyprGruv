@@ -1,17 +1,12 @@
 #!/usr/bin/env bash
-# scratchpad.sh — clean stage on the far-left vertical
+# scratchpad.sh — toggle special:scratchpad on the focused monitor.
 #
-# Super+S toggles special:scratchpad on the 24CN65 (workspaces 3–4).
-# The stage can be empty. Super+Shift+S moves the focused window onto it.
-#
-# Usage:
+# Super+S is a native Hyprland bind and does not call this script.
+# Gestures still do:
 #   scratchpad.sh           # toggle (default)
 #   scratchpad.sh toggle
 #   scratchpad.sh show
 #   scratchpad.sh hide
-#
-# Gestures (laptop): 3-finger swipe up → show, down → hide (gestures.lua)
-# Super+Tab hide-if-focused is a native Lua bind in conf/keybinds.lua.
 set -euo pipefail
 
 QUIET=0
@@ -22,7 +17,6 @@ for arg in "$@"; do
 	*) ACTION="$arg" ;;
 	esac
 done
-STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/hypr-studio-stage"
 
 notify_stage() {
 	[[ "$QUIET" -eq 1 ]] && return 0
@@ -33,51 +27,34 @@ notify_stage() {
 	fi
 }
 
-# Show, hide, or toggle the stage on the far-left vertical. Clears it off
-# any other panel if a previous toggle landed there. Writes on|off|missing.
+# on | off | toggle, on the monitor that currently has focus.
+# If the pad is open on a different monitor, show moves it here and
+# hide closes it there. One special workspace cannot sit on two screens.
 set_stage() {
 	local mode="$1"
-	mkdir -p "$(dirname "$STATE_FILE")"
 	hyprctl eval -- "$(cat <<EOF
 local mode = "$mode"
-local path = "$STATE_FILE"
-local studio = nil
+local focused = nil
+local owner = nil
 for _, m in ipairs(hl.get_monitors()) do
-  local d = m.description or ""
+  if m.focused then focused = m end
   local sp = m.active_special_workspace
-  local left = d:find("24CN65", 1, true) ~= nil
-  if sp and sp.name == "special:scratchpad" and not left then
-    m:set_special_workspace(nil)
-  end
-  if left then
-    studio = m
-  end
+  if sp and sp.name == "special:scratchpad" then owner = m end
 end
-local f = io.open(path, "w")
-if not studio then
-  if f then f:write("missing\\n"); f:close() end
-  return
-end
-local function is_on(mon)
-  local sp = mon.active_special_workspace
-  return sp and sp.name == "special:scratchpad"
-end
-local turn_on = false
-if mode == "on" then
-  turn_on = true
-elseif mode == "off" then
-  turn_on = false
+if not focused then return end
+local here = owner and owner.name == focused.name
+if mode == "off" then
+  if owner then owner:set_special_workspace(nil) end
+elseif mode == "on" then
+  if owner and not here then owner:set_special_workspace(nil) end
+  if not here then focused:set_special_workspace("scratchpad") end
 else
-  turn_on = not is_on(studio)
-end
-if turn_on then
-  studio:set_special_workspace("scratchpad")
-else
-  studio:set_special_workspace(nil)
-end
-if f then
-  f:write(turn_on and "on\\n" or "off\\n")
-  f:close()
+  if here then
+    focused:set_special_workspace(nil)
+  else
+    if owner then owner:set_special_workspace(nil) end
+    focused:set_special_workspace("scratchpad")
+  end
 end
 EOF
 )"
@@ -86,37 +63,21 @@ EOF
 case "$ACTION" in
 hide | close | down)
 	set_stage off
+	notify_stage "Scratchpad off" "The focused monitor is back to its workspace."
 	;;
 show | open | up)
 	set_stage on
+	notify_stage "Scratchpad on" "Open on the focused monitor."
 	;;
 toggle | "")
 	set_stage toggle
 	;;
 -h | --help)
-	sed -n '2,16p' "$0"
+	sed -n '2,12p' "$0"
 	exit 0
 	;;
 *)
 	echo "Unknown action: $ACTION (use show|hide|toggle)" >&2
-	exit 1
-	;;
-esac
-
-state="missing"
-if [[ -f "$STATE_FILE" ]]; then
-	state="$(head -n 1 "$STATE_FILE")"
-fi
-
-case "$state" in
-on)
-	notify_stage "Studio stage ON" "Far-left vertical. Empty until you move a window onto it with Super+Shift+S."
-	;;
-off)
-	notify_stage "Studio stage OFF" "The far-left vertical is back to its normal workspace."
-	;;
-*)
-	notify_stage "Studio stage" "The far-left vertical is not connected."
 	exit 1
 	;;
 esac

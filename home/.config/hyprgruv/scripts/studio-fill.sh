@@ -173,8 +173,14 @@ write_wrapper() {
 	local dir
 	dir=$(theme_dir) || return 1
 	# GTK resolves @import from this file, not from Waybar's working directory.
+	# outfit-live.css is the static bar face. studio-theme.sh swaps its contents.
+	local outfit_import=""
+	if [[ -f "${dir}/outfit-live.css" ]]; then
+		outfit_import="@import \"${dir}/outfit-live.css\";"
+	fi
 	cat >"$WRAPPER" <<EOF
 @import "${dir}/style.css";
+${outfit_import}
 
 window#waybar {
   border-radius: 0;
@@ -187,6 +193,14 @@ EOF
 
 theme_dir() {
 	local pid layout dir
+	# last_layout wins. studio-theme.sh sets it to gta on the way in and
+	# back to the saved layout (alchemy) on the way out, before this restart.
+	layout=$(tr -d '[:space:]' <"${XDG_STATE_HOME:-$HOME/.local/state}/waybar/last_layout" 2>/dev/null || true)
+	dir="$HOME/.config/waybar/themes/${layout:-gta}"
+	if [[ -n "$layout" && -f "$dir/style.css" ]]; then
+		printf '%s\n' "$dir"
+		return 0
+	fi
 	pid=$(pgrep -x waybar | head -1 || true)
 	if [[ -n "$pid" ]]; then
 		dir=$(readlink -f "/proc/$pid/cwd" 2>/dev/null || true)
@@ -194,12 +208,6 @@ theme_dir() {
 			printf '%s\n' "$dir"
 			return 0
 		fi
-	fi
-	layout=$(tr -d '[:space:]' <"${XDG_STATE_HOME:-$HOME/.local/state}/waybar/last_layout" 2>/dev/null || true)
-	dir="$HOME/.config/waybar/themes/${layout:-gta}"
-	if [[ -f "$dir/style.css" ]]; then
-		printf '%s\n' "$dir"
-		return 0
 	fi
 	return 1
 }

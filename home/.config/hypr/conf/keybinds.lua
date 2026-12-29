@@ -159,9 +159,9 @@ hl.bind(mainMod .. " + CTRL + Q", hl.dsp.exec_cmd(SCRIPTS .. "/launch-wlogout.sh
 hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd(SCRIPTS .. "/launch-wlogout.sh"))
 
 -- Windows & workspaces
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(SCRIPTS .. "/scratchpad.sh toggle")) -- #window Scratchpad toggle
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("scratchpad")) -- #window Scratchpad on this monitor
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:scratchpad" })) -- #window Move to scratchpad
--- Studio desk: OBS on the left LG, utilities on the right, note up on the stage if it is open.
+-- Studio desk: OBS on the center horizontal, desk and note on the vertical.
 hl.bind(mainMod .. " + " .. altMod .. " + S", hl.dsp.exec_cmd(SCRIPTS .. "/studio-desk.sh")) -- #stream Studio desk arrange
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen()) -- #window Fullscreen (was CTRL+F — that stole Find)
 -- Mac Control+Command+F. Super+F stays; this chord does not steal Ctrl+F (Find).
@@ -243,6 +243,7 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(SCRIPTS .. "/base16-palette.s
 hl.bind(altMod .. " + M", hl.dsp.exec_cmd(SCRIPTS .. "/monitor-rofi.sh"))
 hl.bind(mainMod .. " + " .. altMod .. " + M", hl.dsp.exec_cmd(SCRIPTS .. "/toggle-tv-mode.sh")) -- #display Movie night: TV 4K only / desk 4-wide
 hl.bind(altMod .. " + N", hl.dsp.exec_cmd(SCRIPTS .. "/obsidian.sh")) -- #launcher #notes Open Obsidian
+hl.bind(altMod .. " + SHIFT + N", hl.dsp.exec_cmd(SCRIPTS .. "/obsidian-notes.sh")) -- #launcher #notes Find a note in the GTA vault
 hl.bind(mainMod .. " + " .. altMod .. " + N", hl.dsp.exec_cmd("~/.local/bin/night-mode.sh")) -- #display Night light
 
 -- Window alt-actions

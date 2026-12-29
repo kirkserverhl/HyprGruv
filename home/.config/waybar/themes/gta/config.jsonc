@@ -1,6 +1,7 @@
 /*
  * gta — stream-desk placeholder, copied from tester.
- * Same modules and chrome. Leonida colors and Oswald are in style.css.
+ * Same modules and chrome. Colors are Catppuccin Frappé in palette-frappe.css.
+ * The face is outfit-live.css (Pricedown while the studio is on).
  * custom/gta is the slot for stream tools.
  */
 {
@@ -23,7 +24,7 @@
   "custom/gta": {
     "format": "GTA",
     "on-click": "~/.config/hyprgruv/scripts/gta-studio.sh",
-    "tooltip-format": "Studio session\nApps, headphones, flush layout"
+    "tooltip-format": "Studio session\nCenter: OBS\nFar left: note and desk\nFlush layout, headphones"
   },
 
   "custom/settings": {

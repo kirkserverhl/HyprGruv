@@ -46,17 +46,9 @@ else
 	hl.workspace_rule({ workspace = 8, monitor = "desc:LG Electronics LG TV", persistent = true })
 end
 
--- Scratchpad is the clean stage on the far-left vertical (24CN65,
--- workspaces 3–4). The TV is not in this lineup. It can be empty.
-if is_laptop then
-	hl.workspace_rule({
-		workspace = "special:scratchpad",
-		persistent = true,
-	})
-else
-	hl.workspace_rule({
-		workspace = "special:scratchpad",
-		monitor = "desc:LG Electronics 24CN65",
-		persistent = true,
-	})
-end
+-- Super+S toggles this on the monitor that has focus. It is not pinned
+-- to the vertical display.
+hl.workspace_rule({
+	workspace = "special:scratchpad",
+	persistent = true,
+})

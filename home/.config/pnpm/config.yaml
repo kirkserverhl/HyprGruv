@@ -1,0 +1,5 @@
+globalShims:
+  npm: auto
+  node: auto
+  deno: auto
+  bun: auto

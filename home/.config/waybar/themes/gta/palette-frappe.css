@@ -1,0 +1,18 @@
+/* GTA bar only, while this layout is on.
+   Same Catppuccin Frappé hexes as the overlay control.
+   Frappé is the blue-grey pastel: mauve, pink, sapphire.
+   This loads after the switcher sheet so Gruvbox does not recolor the bar. */
+
+@define-color background #303446;
+@define-color surface #303446;
+@define-color surface_variant #414559;
+@define-color surface_container #414559;
+@define-color surface_container_high #51576d;
+@define-color on_surface #c6d0f5;
+@define-color on_surface_variant #b5bfe2;
+@define-color on_secondary_container #f4b8e4;
+@define-color accent #ca9ee6;
+@define-color outline #626880;
+@define-color muted #949cbb;
+@define-color media #85c1dc;
+@define-color ink #232634;

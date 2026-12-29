@@ -92,6 +92,9 @@ hl.on("hyprland.start", function()
 	-- Workspace monitor setup script (also re-pins HyprLab dock on hotplug).
 	hl.exec_cmd(SCRIPTS .. "/monitor-workspaces.sh")
 
+	-- Scratchpad placeholder: one Kitty on special:scratchpad, hidden until Super+S.
+	hl.exec_cmd(SCRIPTS .. "/scratchpad-seed.sh --quiet")
+
 	-- HyprLab work-dock layout (no-op on desktop). Delayed so hyprctl sees DP-*.
 	hl.exec_cmd("sleep 2 && " .. SCRIPTS .. "/apply-laptop-monitors.sh")
 

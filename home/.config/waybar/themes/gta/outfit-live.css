@@ -1,0 +1,28 @@
+/* GTA studio outfit. Static. Matugen does not write this file.
+   studio-theme.sh copies it to outfit-live.css while the studio is on.
+   On the way out it copies outfit-off.css instead, and the bar returns
+   to shared/base.css (Agave Nerd Font Propo, DM Sans, JetBrains Mono, 17px).
+   The revert list is ~/.local/state/hyprgruv/studio-fill/outfit-docket.txt.
+   Pricedown ships as Black only. Icon glyphs fall through to the Nerd Font. */
+
+* {
+  font-family:
+    "Pricedown", "Oswald", "Agave Nerd Font Propo", "JetBrainsMono Nerd Font Propo",
+    sans-serif;
+  /* 17px leaves the Pricedown digits about 12px of ink. 22px keeps them
+     readable in the bar. Tracking opens the blocks so they do not sit
+     on each other. Weight stays normal: 500/600 faux-bolds this Black cut. */
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+}
+
+/* Track title. The cyan media color on Pricedown Black reads heavier than
+   the icons and the clock. Oswald Light at 20px is the lighter line. */
+#custom-media,
+#custom-media label {
+  font-family: "Oswald", "Agave Nerd Font Propo", sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
