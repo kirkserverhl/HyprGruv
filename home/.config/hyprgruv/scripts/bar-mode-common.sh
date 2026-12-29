@@ -267,8 +267,12 @@ apply_bar_mode() {
                 fi
             fi
             if ! load_hyprbars; then
-                # Roll back mode so Alt+W does not get stuck on a failed state
+                # Roll back mode so Alt+W does not get stuck on a failed state.
+                # stop_waybar already ran, so a waybar rollback must start it again.
                 echo "$prev" >"$BAR_MODE_FILE"
+                if [[ "$prev" == "waybar" ]]; then
+                    start_waybar || true
+                fi
                 [[ "$notify" == ":" ]] || $notify "Bar" "Hyprbars failed to load" -u critical -t 5000
                 return 1
             fi

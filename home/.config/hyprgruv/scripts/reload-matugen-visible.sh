@@ -34,6 +34,9 @@ fi
 
 # Never regen all templates from current.json here — that can overwrite a good
 # matugen run if the JSON cache was briefly out of sync. Hot-reload only.
-bash "${SCRIPTS}/update-sddm-wallpaper.sh" 2>/dev/null || true
+# The studio gateway sets THEME_SKIP_WALLPAPER so the login greeter stays put.
+if [[ "${THEME_SKIP_WALLPAPER:-}" != "1" ]]; then
+    bash "${SCRIPTS}/update-sddm-wallpaper.sh" 2>/dev/null || true
+fi
 
 hyprctl eval 'reapply_hyprbars()' 2>/dev/null || true

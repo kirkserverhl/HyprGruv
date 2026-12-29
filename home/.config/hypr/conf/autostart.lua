@@ -119,8 +119,10 @@ hl.on("hyprland.start", function()
 	-- Re-apply saved PipeWire default sink (audio-setup.sh) if that node is present.
 	hl.exec_cmd(SCRIPTS .. "/audio-setup.sh --apply")
 
-	-- MPK mini play pads → call-mode.sh (background; reconnects if replugged).
+	-- MPK mini play. mpk-listen only logs pad notes (actions are none).
+	-- mpk-overlay maps Bank A and Bank B. It reconnects if the USB port moves.
 	hl.exec_cmd(SCRIPTS .. "/mpk-listen.sh start")
+	hl.exec_cmd("sh -c '\"$HOME/Documents/HorrorShowGTA/assets/scripts/mpk-overlay.sh\" start'")
 
 	-- NetworkManager tray (wifi/VPN). Harmless if the current waybar theme has no tray.
 	hl.exec_cmd("sh -c 'pgrep -x nm-applet >/dev/null || nm-applet --indicator'")

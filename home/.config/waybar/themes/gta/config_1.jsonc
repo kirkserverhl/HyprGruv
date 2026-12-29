@@ -1,0 +1,48 @@
+/*
+ * gta — stream-desk placeholder, copied from tester.
+ * Same modules and chrome. Leonida colors and Oswald are in style.css.
+ * custom/gta is the slot for stream tools.
+ */
+{
+  "reload_style_on_change": true,
+  "include": [
+    "~/.config/waybar/shared/bar-chrome.jsonc",
+    "~/.config/waybar/shared/layout.jsonc",
+    "~/.config/waybar/themes/gta/modules.json",
+    "~/.local/state/waybar/bar-chrome.jsonc"
+  ],
+
+  "modules-left": [
+    "custom/gta",
+    "group/apps",
+    "group/settings",
+    "group/sound",
+    "custom/media"
+  ],
+
+  "custom/gta": {
+    "format": "GTA",
+    "on-click": "~/.config/hyprgruv/scripts/gta-studio.sh",
+    "tooltip-format": "Studio session\nApps, headphones, flush layout"
+  },
+
+  "custom/settings": {
+    "format": "\udb81\udc93",
+    "on-click": "~/.config/hyprgruv/scripts/waybar-hyprgruv-settings.sh",
+    "tooltip-format": "HyprGruv Settings"
+  },
+
+  "custom/waybarthemes": {
+    "format": "\uf141",
+    "on-click": "~/.config/hyprgruv/scripts/themeswitcher.sh",
+    "on-click-right": "~/.config/hyprgruv/scripts/animations.sh",
+    "tooltip-format": "Waybar themes\nRight: Animations"
+  },
+
+  "custom/wallpaper": {
+    "format": "\uf03e",
+    "on-click": "waypaper",
+    "on-click-right": "~/.config/hyprgruv/scripts/decorations.sh",
+    "tooltip-format": "Wallpaper\nRight: Decorations"
+  }
+}

@@ -136,6 +136,16 @@ else
     write_margin_x=1
 fi
 
+# Flush studio layout owns the bar margins until it is toggled off.
+# Canonical bar_margin_*.sh values stay, so Hyprbars is unchanged.
+fill_flag="${XDG_STATE_HOME:-$HOME/.local/state}/hyprgruv/studio-fill/active"
+if [[ -f "$fill_flag" ]]; then
+    margin_top=0
+    margin_x=0
+    write_margin_top=1
+    write_margin_x=1
+fi
+
 mkdir -p "$SETTINGS_DIR" "$STATE_DIR" "$WAYBAR_SHARED"
 
 write_setting() {

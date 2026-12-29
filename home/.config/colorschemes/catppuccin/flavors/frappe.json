@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "theme": "catppuccin",
+  "flavor": "frappe",
+  "source": "catppuccin-frappe",
+  "base16": {
+    "base00": "#232634",
+    "base01": "#292c3c",
+    "base02": "#303446",
+    "base03": "#949cbb",
+    "base04": "#838ba7",
+    "base05": "#c6d0f5",
+    "base06": "#303446",
+    "base07": "#626880",
+    "base08": "#e78284",
+    "base09": "#ca9ee6",
+    "base0A": "#e5c890",
+    "base0B": "#a6d189",
+    "base0C": "#81c8be",
+    "base0D": "#ca9ee6",
+    "base0E": "#8caaee",
+    "base0F": "#ef9f76"
+  }
+}

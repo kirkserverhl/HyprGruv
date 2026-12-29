@@ -1,0 +1,17 @@
+/* Names the theme switcher does not ship. style.css loads the switcher
+   palette after this file, and that later file wins for shared names.
+   media and ink are pointed at the switcher from style.css. */
+
+@define-color background #120816;
+@define-color surface #120816;
+@define-color surface_variant #1c1026;
+@define-color surface_container #1c1026;
+@define-color surface_container_high #2c1438;
+@define-color on_surface #f7f0fa;
+@define-color on_surface_variant #cbb8d6;
+@define-color on_secondary_container #ff5cbe;
+@define-color accent #ff2d95;
+@define-color outline #4a2a5c;
+@define-color muted #a78bb8;
+@define-color media #3df0ff;
+@define-color ink #120816;

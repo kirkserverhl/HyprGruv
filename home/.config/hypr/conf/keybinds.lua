@@ -47,8 +47,9 @@ local MAC = SCRIPTS .. "/mac-shortcut.sh"
 local mainMod = "SUPER"
 local altMod = "ALT"
 -- ── helpers ───────────────────────────────────────────────────────────────────
--- Gaps are not a standalone toggle. Super+G is Blitz (work focus); zero gaps
--- live only inside blitz-mode.sh. Profile defaults stay in conf/general.lua.
+-- Super+G is Blitz (work focus). Leaving it reloads the config baseline.
+-- Super+Alt+G toggles the flush studio layout and puts back the look it
+-- replaced, including a live matugen palette or another Waybar theme.
 
 -- hyprctl keyword does not work with the Lua config parser (0.55+); use hl.config.
 -- Layout modes: dwindle (default tiling) ↔ scrolling (column / research).
@@ -141,6 +142,9 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(SCRIPTS .. "/emojipicker.sh")) -- #em
 hl.bind(altMod .. " + O", hl.dsp.exec_cmd(SCRIPTS .. "/window-opacity.sh --monitor --lighter")) -- #window Monitor opacity lighter
 hl.bind(altMod .. " + SHIFT + O", hl.dsp.exec_cmd(SCRIPTS .. "/window-opacity.sh --monitor --darker")) -- #window Monitor opacity darker
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(SCRIPTS .. "/soundsbored.sh")) -- #audio #launcher Open soundsbored
+hl.bind(mainMod .. " + CTRL + A", hl.dsp.exec_cmd(SCRIPTS .. "/soundsbored-route.sh")) -- #audio #stream Repair soundsbored stream route
+hl.bind(mainMod .. " + ALT + SHIFT + A", hl.dsp.exec_cmd(SCRIPTS .. "/soundsbored.sh fade")) -- #audio Fade out soundsbored
+hl.bind(mainMod .. " + CTRL + SHIFT + A", hl.dsp.exec_cmd(SCRIPTS .. "/soundsbored.sh stop")) -- #audio Stop soundsbored
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(os.getenv("HOME") .. "/bin/baas-menu")) -- #work #baas #launcher BaaS tech workflows
 -- Screenshot / transcribe: Shift = same capture, OCR to clipboard instead of image.
 -- (Alt is already "the other screenshot tool" — hyprshot menu vs Super quickshot.)
@@ -157,11 +161,14 @@ hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd(SCRIPTS .. "/launch-wlogout.sh"))
 -- Windows & workspaces
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(SCRIPTS .. "/scratchpad.sh toggle")) -- #window Scratchpad toggle
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:scratchpad" })) -- #window Move to scratchpad
+-- Studio desk: OBS on the left LG, utilities on the right, note up on the stage if it is open.
+hl.bind(mainMod .. " + " .. altMod .. " + S", hl.dsp.exec_cmd(SCRIPTS .. "/studio-desk.sh")) -- #stream Studio desk arrange
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen()) -- #window Fullscreen (was CTRL+F — that stole Find)
 -- Mac Control+Command+F. Super+F stays; this chord does not steal Ctrl+F (Find).
 hl.bind(mainMod .. " + CTRL + F", hl.dsp.window.fullscreen()) -- #window #mac Fullscreen (Mac Ctrl+Cmd+F)
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a")) -- #picker Color picker
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(SCRIPTS .. "/blitz-mode.sh")) -- #settings #work Toggle Blitz (work focus)
+hl.bind(mainMod .. " + " .. altMod .. " + G", hl.dsp.exec_cmd(SCRIPTS .. "/studio-fill.sh")) -- #stream Toggle flush studio layout
 -- CALL desk: Super+Alt so it is not a single-mod accident on a live call.
 -- Pads A1/A2 on the MPK are the real trigger; these are the keyboard fallback.
 hl.bind(mainMod .. " + " .. altMod .. " + C", hl.dsp.exec_cmd(SCRIPTS .. "/call-mode.sh call")) -- #work CALL even workspaces + notes

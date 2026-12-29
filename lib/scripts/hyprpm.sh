@@ -21,7 +21,7 @@ source "$HYPR_DIR/lib/common.sh"
 source "$HYPR_DIR/lib/state.sh"
 
 # hyprplug: hyprbars-only (avoids building unused monorepo plugins on every update).
-# Prefer vendored tree in this repo (pinned to hyprland-plugins v0.56.0 for HL 0.56.x).
+# Prefer vendored tree in this repo (pinned to hyprland-plugins v0.57.0 for HL 0.57.x).
 # Remote GitHub is optional fallback — you do NOT need SSH/GitHub push for hyprbars.
 HYPRPLUG_SRC="${HYPR_DIR}/plugins/hyprplug"
 HYPRPLUG_GIT_WORKDIR="${XDG_STATE_HOME:-$HOME/.local/state}/hyprgruv/hyprplug-src"
@@ -186,7 +186,7 @@ ensure_hyprpm_headers_once() {
 }
 
 # Materialize a local git repo hyprpm can clone (sources live in HYPR_DIR/plugins/hyprplug).
-# Avoids depending on GitHub SSH/HTTPS for the hyprbars pin that matches Hyprland 0.56.x.
+# Avoids depending on GitHub SSH/HTTPS for the hyprbars pin that matches Hyprland 0.57.x.
 ensure_local_hyprplug_git() {
     local src="$HYPRPLUG_SRC"
     local dest="$HYPRPLUG_GIT_WORKDIR"
@@ -219,7 +219,7 @@ ensure_local_hyprplug_git() {
 resolve_hyprplug_repo() {
     if ensure_local_hyprplug_git; then
         HYPRPLUG_REPO="file://${HYPRPLUG_GIT_WORKDIR}"
-        log_status "Using local hyprplug (Hyprland 0.56.x pin): $HYPRPLUG_GIT_WORKDIR"
+        log_status "Using local hyprplug (Hyprland 0.57.x pin): $HYPRPLUG_GIT_WORKDIR"
     else
         HYPRPLUG_REPO="$HYPRPLUG_REMOTE_FALLBACK"
         log_warning "Local plugins/hyprplug missing — falling back to $HYPRPLUG_REPO"

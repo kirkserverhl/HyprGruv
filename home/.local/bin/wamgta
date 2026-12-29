@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec bash "${WAMGTA_SCRIPT:-$HOME/Documents/HorrorShowGTA/assets/scripts/wamgta.sh}" "$@"

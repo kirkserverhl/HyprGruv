@@ -46,9 +46,17 @@ else
 	hl.workspace_rule({ workspace = 8, monitor = "desc:LG Electronics LG TV", persistent = true })
 end
 
--- Special workspace (scratchpad) — all machines
-hl.workspace_rule({
-	workspace = "special:scratchpad",
-	persistent = true,
-	on_created_empty = SCRIPTS .. "/terminal.sh",
-})
+-- Scratchpad is the clean stage on the far-left vertical (24CN65,
+-- workspaces 3–4). The TV is not in this lineup. It can be empty.
+if is_laptop then
+	hl.workspace_rule({
+		workspace = "special:scratchpad",
+		persistent = true,
+	})
+else
+	hl.workspace_rule({
+		workspace = "special:scratchpad",
+		monitor = "desc:LG Electronics 24CN65",
+		persistent = true,
+	})
+end

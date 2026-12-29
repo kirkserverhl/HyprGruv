@@ -502,9 +502,17 @@ def resolve_theme_slots(theme: str) -> dict[str, str]:
     """Load fixed theme palette (canonical CSS when present, else palette.json).
 
     Super+W sets THEME_SWITCHER_APPLY=1 so we prefer the theme seed, not a
-    wallpaper extract. Only gruvbox has a waybar CSS seed on this install —
-    other themes ship palette.json only; fall back instead of crashing.
+    wallpaper extract. CATPPUCCIN_FLAVOR=frappe selects the Frappé base16
+    file and leaves the Mocha slot seed alone.
     """
+    flavor = os.environ.get("CATPPUCCIN_FLAVOR", "").strip().lower()
+    if theme == "catppuccin" and flavor == "frappe":
+        flavor_path = COLORSCHEMES / "catppuccin" / "flavors" / "frappe.json"
+        data = json.loads(flavor_path.read_text(encoding="utf-8"))
+        slots = data.get("base16") if isinstance(data, dict) else None
+        if not isinstance(slots, dict):
+            raise FileNotFoundError(f"No base16 in {flavor_path}")
+        return normalize_slot_keys(slots)
     use_canonical = should_use_canonical_palette(theme)
     slots = None if use_canonical else load_palette_json(theme)
     if slots is None:
@@ -640,8 +648,14 @@ def overlay_user_accent(theme: str, slots: dict[str, str]) -> dict[str, str]:
 
 
 def prepare_theme_palette(theme: str) -> dict[str, str]:
-    """Resolve the slot palette, overlay Super+W source, persist palette.json."""
-    slots = overlay_user_accent(theme, resolve_theme_slots(theme))
+    """Resolve the slot palette, overlay Super+W source, persist palette.json.
+
+    Frappé is an official flavor, so the saved Mocha user-accent stays off it.
+    """
+    slots = resolve_theme_slots(theme)
+    flavor = os.environ.get("CATPPUCCIN_FLAVOR", "").strip().lower()
+    if not (theme == "catppuccin" and flavor == "frappe"):
+        slots = overlay_user_accent(theme, slots)
     export_palette_json(theme, slots, force=True)
     return slots
 
@@ -687,9 +701,13 @@ def write_nvim_tailored(slots: dict[str, str], theme: str) -> None:
     if not colorscheme:
         write_nvim(slots, theme)
         return
-    lualine = NVIM_LUALINE_THEMES.get(colorscheme, "auto")
+    flavor_line = ""
+    if theme == "catppuccin" and os.environ.get("CATPPUCCIN_FLAVOR", "").strip().lower() == "frappe":
+        colorscheme = "catppuccin"
+        flavor_line = 'vim.g.catppuccin_flavour = "frappe"\n'
+    lualine = NVIM_LUALINE_THEMES.get(colorscheme, "catppuccin" if colorscheme == "catppuccin" else "auto")
     content = f"""-- Super+W official Neovim theme: {theme} → {colorscheme}
--- Do not replace with matugen mini.base16; that file is a Waypaper fallback.
+{flavor_line}-- Do not replace with matugen mini.base16; that file is a Waypaper fallback.
 
 vim.o.termguicolors = true
 local ok = pcall(vim.cmd.colorscheme, "{colorscheme}")
@@ -742,7 +760,11 @@ def write_swaync_tailored(slots: dict[str, str], theme: str) -> None:
 def write_tailored_overrides(slots: dict[str, str], theme: str) -> None:
     """Apps that ship official themes — write before leftover matugen."""
     write_starship(slots, theme)
-    write_kitty_tailored(theme)
+    flavor = os.environ.get("CATPPUCCIN_FLAVOR", "").strip().lower()
+    if theme == "catppuccin" and flavor == "frappe":
+        write_kitty(slots, theme)
+    elif not write_kitty_tailored(theme):
+        write_kitty(slots, theme)
     write_nvim_tailored(slots, theme)
     # Hyprland template often skips on `matugen json` (hex_stripped); write slots directly.
     write_hypr(slots, theme)

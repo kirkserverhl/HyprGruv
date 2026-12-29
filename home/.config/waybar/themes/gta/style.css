@@ -1,0 +1,107 @@
+/* gta — tester layout, Pricedown.
+   Colors come from the theme switcher (the import below). The stream
+   gateway applies Catppuccin Frappé through that switcher and puts the
+   previous theme back on the way out. This file keeps the font, the
+   22px size, and the gta module layout.
+   Pricedown has no icon glyphs; those fall through to the Nerd Font.
+   Size is set here, not in bar-size.css, so the other themes stay at 17px. */
+
+@import "palette.css";
+@import "../../shared/base.css";
+
+/* gta-only names. The switcher file is loaded second, so these follow it. */
+@define-color media @base0C;
+@define-color ink @base00;
+
+* {
+  font-family:
+    "Pricedown", "Oswald", "Agave Nerd Font Propo", "JetBrainsMono Nerd Font Propo",
+    sans-serif;
+  /* Pricedown Black is a short, wide cut. 17px leaves the digits about 12px
+     of ink. 22px keeps the 1 and 2 readable in the 32px bar without filling it.
+     Tracking opens the gaps so those blocks do not sit on each other.
+     Weight stays normal: this file is already Black, and 500/600 faux-bolds it. */
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: @on_surface;
+}
+
+window#waybar {
+  background: @background;
+  background-color: @background;
+  color: @on_surface;
+  border-bottom: 2px solid @accent;
+  /* Tester had no fill and no rule, so the type could sit on the edge.
+     This inset keeps the letters off the bar top and the accent line. */
+  padding: 2px 6px 2px 6px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: transparent;
+  color: @on_surface;
+}
+
+#custom-gta {
+  color: @accent;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  padding: 0 12px 0 6px;
+}
+
+#custom-gta:hover {
+  color: @on_secondary_container;
+}
+
+#custom-media {
+  color: @media;
+}
+
+#custom-media.custom-media-idle {
+  color: @muted;
+  opacity: 1;
+}
+
+#clock,
+#custom-clock-date,
+#group-clock #clock,
+#group-clock #custom-clock-date {
+  color: @on_surface;
+  font-weight: normal;
+}
+
+#group-workspaces label.module {
+  color: @on_surface_variant;
+  background: transparent;
+  font-weight: normal;
+}
+
+#group-workspaces label.module.ws.active {
+  color: @on_surface;
+  background: alpha(@accent, 0.45);
+  font-weight: normal;
+}
+
+#group-workspaces label.module.ws.occupied {
+  color: @on_surface;
+}
+
+#group-workspaces label.module.ws.empty {
+  color: @muted;
+  opacity: 0.9;
+}
+
+#group-workspaces label.module:hover {
+  color: @ink;
+  background: @accent;
+}
+
+#group-workspaces label.module.hidden {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  font-size: 0;
+  opacity: 0;
+}

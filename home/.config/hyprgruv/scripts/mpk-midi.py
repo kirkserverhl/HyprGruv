@@ -13,6 +13,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -44,10 +45,8 @@ FACTORY_NOTES = {
     "B8": 51,
 }
 
-FACTORY_ACTIONS = {
-    "A1": "call",
-    "A2": "end",
-}
+# A1 and A2 used to be CALL / END CALL. The show listener owns those pads now.
+FACTORY_ACTIONS = {}
 
 NOTE_ON = re.compile(r"Note on\s+(\d+),\s+note\s+(\d+),\s+velocity\s+(\d+)")
 NOTE_OFF = re.compile(r"Note off\s+(\d+),\s+note\s+(\d+)")
@@ -143,8 +142,8 @@ def light_pad(note: int, on: bool, ch: int = PAD_CH) -> None:
     subprocess.run(["amidi", "-p", port, "-S", payload], check=False, capture_output=True)
 
 
-def aseqdump_proc():
-    port = find_aseq_port() or DEVICE_SUBSTR
+def aseqdump_proc(port: str | None = None):
+    port = port or find_aseq_port() or DEVICE_SUBSTR
     cmd = ["aseqdump", "-p", str(port)]
     # aseqdump block-buffers on a pipe, so Python never sees pad hits.
     if shutil.which("stdbuf"):
@@ -156,6 +155,26 @@ def aseqdump_proc():
         text=True,
         bufsize=1,
     )
+
+
+def _stop_proc(proc: subprocess.Popen) -> None:
+    if proc.poll() is not None:
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=1)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
+def _watch_port(proc: subprocess.Popen, opened: str) -> None:
+    """aseqdump stays on a dead client number after the USB cable moves."""
+    while proc.poll() is None:
+        time.sleep(1)
+        if find_aseq_port() != opened:
+            print(f"mpk-listen: {opened} dropped, rebinding", flush=True)
+            _stop_proc(proc)
+            return
 
 
 def parse_line(line: str) -> dict | None:
@@ -224,7 +243,7 @@ def cmd_status() -> int:
         print(f"  {name:<3}  {pad['note']:<4}  {pad['ch']:<2}  {pad['action']}")
     print()
     print("Bank A/B on the hardware is red/blue. We tell banks apart by note numbers,")
-    print("not by driving that LED — leave Bank A (red) for CALL/END.")
+    print("not by driving that LED. Bank A bottom-left starts the stream desk.")
     return 0 if aseq else 1
 
 
@@ -273,7 +292,8 @@ MPK pad smoke test
    You should see "got note …" immediately. If you see CC instead, the
    CC button on the MPK is on — turn it off.
 
-A1 will become CALL, A2 END CALL. Everything else is logged only.
+Pad actions are saved as none. The show listener uses Bank A pad 1 for the
+stream desk and pad 2 for a desk check. Everything else is logged only.
 Ctrl+C aborts without saving.
 """
     )
@@ -308,7 +328,7 @@ Ctrl+C aborts without saving.
             light_pad(ev["note"], False, ev["ch"])
         data["learned"] = True
         save_map(data)
-        notify("MPK smoke", "Pad map saved. A1=CALL  A2=END")
+        notify("MPK smoke", "Pad map saved. Show listener owns the pads.")
         print("\nSaved. Start the listener with:  mpk-listen.sh")
         print("Keyboard fallback: Super+Alt+C  /  Super+Alt+Shift+C")
         return 0
@@ -341,12 +361,20 @@ def cmd_listen() -> int:
     last_fire: dict[str, float] = {}
     debounce = 0.35
     print(f"mpk-listen: waiting on {DEVICE_SUBSTR}  map learned={data['learned']}", flush=True)
+    missing = False
     while True:
-        if not find_aseq_port():
-            time.sleep(2)
+        port = find_aseq_port()
+        if not port:
+            if not missing:
+                print("mpk-listen: MPK mini play not on the USB bus", flush=True)
+                missing = True
+            time.sleep(1)
             continue
-        proc = aseqdump_proc()
+        missing = False
+        print(f"mpk-listen: listening on {port}", flush=True)
+        proc = aseqdump_proc(port)
         assert proc.stdout is not None
+        threading.Thread(target=_watch_port, args=(proc, port), daemon=True).start()
         try:
             for line in proc.stdout:
                 ev = parse_line(line)
@@ -378,13 +406,8 @@ def cmd_listen() -> int:
         except KeyboardInterrupt:
             return 0
         finally:
-            if proc.poll() is None:
-                proc.send_signal(signal.SIGINT)
-                try:
-                    proc.wait(timeout=2)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
-        time.sleep(1)
+            _stop_proc(proc)
+        time.sleep(0.3)
 
 
 def main() -> int:

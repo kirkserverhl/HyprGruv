@@ -25,7 +25,7 @@ if swipe then
 end
 
 -- 3-finger vertical → scratchpad work environment (laptop trackpad)
---   swipe up   → show special:scratchpad (spawn terminal if empty)
+--   swipe up   → show special:scratchpad (empty stage is fine)
 --   swipe down → hide scratchpad
 if is_laptop or swipe then
 	hl.gesture({

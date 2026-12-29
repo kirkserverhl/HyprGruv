@@ -12,7 +12,7 @@ fi
 # Waybar launcher — respects the last layout chosen via waybar-layout-switcher (CTRL+W).
 # Falls back to "subtle" if no saved layout or the saved one is invalid.
 # Available themes: alchemy, subtle, ultra_minimal, velvetline, freshstart, tester,
-#   tester-inverse, gruv_fix, gruv-modern_fix, gruv-blur_fix, waybar-v1_fix
+#   tester-inverse, gta, gruv_fix, gruv-modern_fix, gruv-blur_fix, waybar-v1_fix
 
 STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/waybar/last_layout"
 LAYOUTS_DIR="$HOME/.config/waybar/themes"
@@ -72,4 +72,11 @@ ln -sf "$cfg" "$WAYBAR_DIR/config.jsonc"
 ln -sf "$css" "$WAYBAR_DIR/style.css"
 
 # @import paths in style.css resolve from CWD — run inside the theme folder.
-(cd "$waybar_config_dir" && waybar -c "$(basename "$cfg")" -s style.css) &
+# The flush layout adds a square-bar override without replacing the theme.
+style_file="style.css"
+fill_flag="${XDG_STATE_HOME:-$HOME/.local/state}/hyprgruv/studio-fill/active"
+fill_style="${XDG_STATE_HOME:-$HOME/.local/state}/hyprgruv/studio-fill/waybar.css"
+if [[ -f "$fill_flag" && -f "$fill_style" ]]; then
+    style_file="$fill_style"
+fi
+(cd "$waybar_config_dir" && waybar -c "$(basename "$cfg")" -s "$style_file") &

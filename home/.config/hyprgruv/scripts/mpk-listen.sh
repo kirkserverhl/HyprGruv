@@ -72,7 +72,7 @@ case "$cmd" in
     start | "")
         if pid="$(listener_pid)"; then
             echo "already listening  pid=$pid"
-            echo "pads: Bank A bottom-left = CALL, next pad = END"
+            echo "pads: Bank A pad 1 starts the stream desk (show listener)"
             echo "log:  $LOG"
             echo "stop: ~/.config/hyprgruv/scripts/mpk-listen.sh stop"
             exit 0
@@ -80,7 +80,7 @@ case "$cmd" in
         nohup python3 "$PY" listen >>"$LOG" 2>&1 &
         echo $! >"$PIDFILE"
         echo "started  pid=$!"
-        echo "pads: Bank A bottom-left = CALL, next pad = END"
+        echo "pads: Bank A pad 1 starts the stream desk (show listener)"
         echo "log:  $LOG"
         echo "This returns to the prompt. Ctrl+C is not needed."
         ;;

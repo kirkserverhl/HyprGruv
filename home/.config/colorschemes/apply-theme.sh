@@ -37,6 +37,8 @@
 #
 # Env:
 #   THEME_SWITCHER_APPLY=1  (always set here — use theme slot palette)
+#   THEME_SKIP_WALLPAPER=1  keep the screens and SDDM as they are
+#   CATPPUCCIN_FLAVOR=frappe  Frappé palette; Mocha user-accent stays off
 
 export THEME_SWITCHER_APPLY=1
 
@@ -86,9 +88,26 @@ fi
 
 echo -e "${GREEN}Applying standard theme: $THEME${NC}"
 
-# --- wallpaper display only (no palette extract) ---
-echo -e "${CYAN}-> Wallpaper (display only)...${NC}"
+# --- wallpaper path (display unless the studio gateway is keeping its plates) ---
 WALLPAPER=""
+if [[ "${THEME_SKIP_WALLPAPER:-}" == "1" ]]; then
+    echo -e "${CYAN}-> Wallpaper skipped (studio plates stay)...${NC}"
+    if [[ -f "$WALLPAPER_STATE" ]]; then
+        WALLPAPER=$(grep "^$THEME:" "$WALLPAPER_STATE" 2>/dev/null | cut -d':' -f2- || true)
+    fi
+    if [[ -z "$WALLPAPER" || ! -f "$WALLPAPER" ]]; then
+        for f in "$HOME/.config/last_wallpaper.txt" "$HOME/.config/settings/default"; do
+            if [[ -f "$f" ]]; then
+                WALLPAPER=$(tr -d '\n' <"$f")
+                if [[ -n "$WALLPAPER" && -f "$WALLPAPER" ]]; then
+                    break
+                fi
+                WALLPAPER=""
+            fi
+        done
+    fi
+else
+echo -e "${CYAN}-> Wallpaper (display only)...${NC}"
 touch "$WALLPAPER_STATE"
 if [[ -n "$WALLPAPER_OVERRIDE" && -f "$WALLPAPER_OVERRIDE" ]]; then
     WALLPAPER="$WALLPAPER_OVERRIDE"
@@ -131,6 +150,7 @@ if [[ -n "$WALLPAPER" && -f "$WALLPAPER" ]]; then
     fi
     # Display + persist last_wallpaper/default_wp/waypaper so login restore matches.
     AWWW_PERSIST=1 bash "$SCRIPT_DIR/awww-wallpaper.sh" "$WALLPAPER" "$mon" >/dev/null 2>&1 || true
+fi
 fi
 
 # --- GTK / Qt / KDE / icons / cursor (standard per theme) ---
@@ -270,7 +290,8 @@ fi
 
 # SDDM greeter wallpaper + colors in background (never block Super+W).
 # Pass the wallpaper explicitly — waypaper config may be stale/broken.
-if [[ -x "$SCRIPTS/update-sddm-wallpaper.sh" ]]; then
+# The studio gateway skips this so the greeter plate is not replaced.
+if [[ "${THEME_SKIP_WALLPAPER:-}" != "1" && -x "$SCRIPTS/update-sddm-wallpaper.sh" ]]; then
     if [[ -n "${WALLPAPER:-}" && -f "$WALLPAPER" ]]; then
         (bash "$SCRIPTS/update-sddm-wallpaper.sh" "$WALLPAPER" >/dev/null 2>&1 || true) &
     else
@@ -281,8 +302,11 @@ fi
 hyprctl eval 'reapply_hyprbars()' 2>/dev/null || true
 
 ACCENT=""
-[[ -f "$THEME_DIR/user-accent" ]] && ACCENT=$(tr -d '[:space:]' <"$THEME_DIR/user-accent")
-[[ -z "$ACCENT" && -f "$THEME_DIR/source-color" ]] && ACCENT=$(tr -d '[:space:]' <"$THEME_DIR/source-color")
+# Frappé keeps its own mauve. The saved Mocha user-accent would paint the border red.
+if [[ "${CATPPUCCIN_FLAVOR:-}" != "frappe" ]]; then
+    [[ -f "$THEME_DIR/user-accent" ]] && ACCENT=$(tr -d '[:space:]' <"$THEME_DIR/user-accent")
+    [[ -z "$ACCENT" && -f "$THEME_DIR/source-color" ]] && ACCENT=$(tr -d '[:space:]' <"$THEME_DIR/source-color")
+fi
 # Fallback: primary from written matugen hypr conf
 if [[ -z "$ACCENT" && -f "$HOME/.config/hypr/colors/custom/matugen.conf" ]]; then
     ACCENT=$(sed -n 's/^\$base0D = rgba(\([0-9a-fA-F]\{6\}\).*/#\1/p' \
@@ -313,6 +337,11 @@ if [[ -n "$inactive" ]]; then
     hyprctl keyword general:col.inactive_border "rgba(${inactive}cc)" >/dev/null 2>&1 || true
 fi
 
+# Reload puts general.lua gaps back. If the stream layout is still on,
+# push the flush keywords again. This does not run the theme a second time.
+if [[ -x "$SCRIPTS/studio-fill.sh" ]]; then
+    "$SCRIPTS/studio-fill.sh" reapply || true
+fi
 
 echo -e "${GREEN}Done: $THEME${ACCENT:+ (source $ACCENT)}${NC}"
 notify-send "Theme Applied" "Standard theme: $THEME${ACCENT:+ · source $ACCENT}" -t 3500

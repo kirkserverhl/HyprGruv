@@ -1,21 +1,17 @@
 #!/bin/bash
 # Volume / mic OSD. Uses pactl (PipeWire Pulse). pamixer is not installed.
 #
-# Keys must change the sink you HEAR. Chrome (and other apps) often stay on
-# the analog Line out via stream-restore while the configured default is the
-# DisplayLink dock — adjusting @DEFAULT_SINK@ then only moves a silent device.
+# Keys follow the default sink. The speaker watcher keeps that on the hub,
+# and the room volume is the speaker knob, so these keys are only a mute
+# and a temporary nudge. Do not touch the headset or StreamAudio. A mute
+# of those sticks: the speaker watcher turns the hub back on and leaves
+# the headset jack off.
 iDIR="$HOME/.config/hyprgruv/icons/notifications"
 VOL_MAX=150
 VOL_STEP=5
 
-# ---------- target sink (playing stream, else default) ----------
+# ---------- target sink (the hub speakers) ----------
 target_sinks() {
-	local sinks
-	sinks="$(pactl list short sink-inputs 2>/dev/null | awk '$2 ~ /^[0-9]+$/ { print $2 }' | sort -u)"
-	if [[ -n "$sinks" ]]; then
-		printf '%s\n' "$sinks"
-		return
-	fi
 	pactl get-default-sink
 }
 

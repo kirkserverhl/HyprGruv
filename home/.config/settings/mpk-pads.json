@@ -6,12 +6,12 @@
     "A1": {
       "note": 32,
       "ch": 0,
-      "action": "call"
+      "action": "none"
     },
     "A2": {
       "note": 33,
       "ch": 0,
-      "action": "end"
+      "action": "none"
     },
     "A3": {
       "note": 34,

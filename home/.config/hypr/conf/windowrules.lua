@@ -151,8 +151,6 @@ hl.window_rule({
 -- hl.window_rule({ name = "kitty-float", match = { class = "^(kitty)$" }, float = true })
 -- hl.window_rule({ name = "smile-float",     match = { class = "^(smile)$" },      float = true })  -- replaced by hypremoji
 
--- Note: soundsbored rofi is layer-shell on Wayland (even with -normal-window),
--- so window rules cannot place it. Corner placement is in config-soundsbored.rasi.
 -- Playback uses mpv --vo=null --wayland-app-id=soundsbored (no window). If a
 -- window still appears, keep it off the tiling layout.
 hl.window_rule({
@@ -163,7 +161,76 @@ hl.window_rule({
     no_anim = true,
     border_size = 0,
 })
+-- Desk split. Center LG FULL HD is workspace 1 (OBS). The far-left
+-- vertical 24CN65 is workspace 3 (soundboard, overlay, Spotify), under
+-- the scratchpad stage.
+hl.window_rule({
+    name = "studio-obs-center",
+    match = { class = "^(com\\.obsproject\\.Studio)$" },
+    workspace = "1",
+})
+hl.window_rule({
+    name = "studio-spotify-left",
+    match = { class = "^(Spotify)$" },
+    workspace = "3",
+    float = true,
+    size = {480, 220},
+})
+hl.window_rule({
+    name = "studio-browser-left",
+    match = { class = "^(google-chrome|Google-chrome)$" },
+    workspace = "3",
+})
+hl.window_rule({
+    name = "studio-overlay-left",
+    match = {
+        class = "^(google-chrome|Google-chrome)$",
+        title = "^GTA Overlay Control",
+    },
+    workspace = "3",
+})
+-- The board is a real toplevel (not rofi).
+hl.window_rule({
+    name = "soundsbored-board",
+    match = { class = "^(soundsbored-board)$" },
+    float = false,
+    workspace = "3",
+})
 hl.window_rule({ name = "rofi-float",      match = { class = "^(rofi|Rofi)$" },  float = true })
+
+-- GTA note "this monitor is the workstation".
+-- Workspaces 5 and 6 are the LG Monitor. The TV copy stays tiled.
+-- Pixel transparency is an OBS step, not this rule.
+hl.window_rule({
+    name = "gta-workstation-note-5",
+    match = {
+        class = "^(md\\.obsidian\\.Obsidian)$",
+        title = "^this monitor is the workstation",
+        workspace = "5",
+    },
+    float = true,
+})
+hl.window_rule({
+    name = "gta-workstation-note-6",
+    match = {
+        class = "^(md\\.obsidian\\.Obsidian)$",
+        title = "^this monitor is the workstation",
+        workspace = "6",
+    },
+    float = true,
+})
+hl.window_rule({
+    name = "gta-scratchpad-note",
+    match = {
+        class = "^(md\\.obsidian\\.Obsidian)$",
+        title = "^this monitor is the workstation",
+        workspace = "special:scratchpad",
+    },
+    float = true,
+    center = true,
+    border_size = 0,
+    size = {920, 640},
+})
 -- These two are also quite broad. Comment them out if you want normal alacritty/ghostty to tile.
 -- hl.window_rule({ name = "alacritty-float", match = { class = "^(alacritty)$" },  float = true })
 -- hl.window_rule({ name = "ghostty-float",   match = { class = "^(ghostty)$" },    float = true })

@@ -98,6 +98,12 @@ video/x-theora+ogg=mpv.desktop;
 x-scheme-handler/http=google-chrome.desktop;
 x-scheme-handler/https=google-chrome.desktop;
 x-scheme-handler/mailto=google-chrome.desktop;
+x-scheme-handler/grokbot=grok-bot.desktop
+x-scheme-handler/sand=grok-bot.desktop
+application/x-zerosize=obsidian.desktop
 
 [Added Associations]
 application/x-mozilla-bookmarks=nvim.desktop;
+text/html=org.neovim.nvim.desktop;
+audio/mpeg=kew.desktop;
+application/x-zerosize=org.neovim.nvim.desktop;obsidian.desktop;

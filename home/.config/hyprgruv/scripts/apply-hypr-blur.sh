@@ -89,6 +89,12 @@ apply_layer_rule() {
 }
 
 apply_decoration() {
+    # The stream layout owns blur while its flag is set. A theme reload
+    # would turn the saved blur back on a moment after the flush keywords.
+    local studio_flag="${XDG_STATE_HOME:-$HOME/.local/state}/hyprgruv/studio-fill/active"
+    if [[ -f "$studio_flag" ]]; then
+        return 0
+    fi
     local enabled size passes noise contrast vibrancy
     enabled=$(cfg_get decoration_enabled 1)
     size=$(cfg_get decoration_size 10)

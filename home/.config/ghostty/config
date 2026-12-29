@@ -17,3 +17,13 @@ keybind = ctrl+shift+minus=decrease_font_size:1
 
 # Reset (kitty-style Backspace). Keep default ctrl+0 as well.
 keybind = ctrl+shift+backspace=reset_font_size
+
+# HorrorShowGTA show terminal. Daily terminals stay on kitty.
+# Oswald is the overlay face and is not monospace, so the terminal stays JetBrains Mono.
+theme = Catppuccin Mocha
+background = #120816
+foreground = #f4f4f4
+cursor-color = #ff2d95
+cursor-text = #120816
+font-family = JetBrainsMono Nerd Font
+title = GTA Terminal
